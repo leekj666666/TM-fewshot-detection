@@ -61,8 +61,8 @@ FEAT_DIM = 2304  # 768 * 3 layers
 print(f'Computing multi-layer prototypes ({FEAT_DIM}dim)...')
 MERGE = {0:0, 1:1, 2:2, 3:2, 4:3, 5:3}
 NAMES = ['collision', 'dirt', 'plain particle', 'scratch']
-lbl_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\labels\train')
-img_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\images\train')
+lbl_dir = Path(r'data\processed_realonly\labels\train')
+img_dir = Path(r'data\processed_realonly\images\train')
 class_feats = {0:[], 1:[], 2:[], 3:[]}
 
 for lbl_path in tqdm(list(lbl_dir.glob('*.txt')), desc='Proto'):
@@ -92,9 +92,9 @@ for c in range(4):
 
 # ===== #1+#4+#6: Enhance YOLO with temperature calibration =====
 print('Enhancing YOLO with multi-layer DINOv2 + temp calibration...')
-yolo_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_unit_fusion\json')
+yolo_dir = Path(r'outputs\result_unit_fusion\json')
 json_files = sorted(yolo_dir.glob('*.json'))
-OUT = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_p0p1\json'
+OUT = r'outputs\result_p0p1\json'
 os.makedirs(OUT, exist_ok=True)
 
 enhanced = total = 0
@@ -110,7 +110,7 @@ for jf in tqdm(json_files, desc='Enhance'):
     if not anns:
         all_anns_by_img.append((data, img_name, []))
         continue
-    img_path = os.path.join(r'c:\Users\houjia\少样本检测\dataset\test\image', img_name)
+    img_path = os.path.join(r'data\test\image', img_name)
     if not os.path.exists(img_path):
         all_anns_by_img.append((data, img_name, []))
         continue
@@ -204,7 +204,7 @@ print(f'Adaptive IoU: collision=0.55, dirt=0.50, particle=0.45, scratch=0.40')
 
 # Package
 folder = '少样本条件下电子产品外观缺陷检测_天毛战队_P0P1'
-base = r'c:\Users\houjia\少样本检测'
+base = r'outputs'
 for d in [f'{base}/{folder}', f'{base}/{folder}.zip']:
     if os.path.exists(d): (shutil.rmtree if os.path.isdir(d) else os.remove)(d)
 os.makedirs(f'{base}/{folder}')

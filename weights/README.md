@@ -15,13 +15,18 @@ Release.
 
 ## DINOv2 Backbone (download from HuggingFace)
 
+The code loads DINOv2 from `weights/dinov2_vitb14_pretrain.pth`. Download the
+checkpoint from HuggingFace and rename it to this filename:
+
 ```bash
 # Via HuggingFace
 wget https://huggingface.co/timm/vit_base_patch14_dinov2.lvd142m/resolve/main/model.safetensors
+mv model.safetensors weights/dinov2_vitb14_pretrain.pth
 
 # Or via hf-mirror (China)
 export HF_ENDPOINT=https://hf-mirror.com
 python -c "import timm; timm.create_model('vit_base_patch14_dinov2.lvd142m', pretrained=True)"
+# then locate the cached file and copy it to weights/dinov2_vitb14_pretrain.pth
 ```
 
 ## YOLO Model Weights (download from GitHub Release)

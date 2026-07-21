@@ -34,12 +34,12 @@ memory_nodes = total_feats[:, :-1]
 print(f'Memory: {memory_nodes.shape[0]} nodes, {memory_nodes.shape[1]} dim')
 
 # Use DINOv2 Enhanced as base
-yolo_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_dinov2\json')
+yolo_dir = Path(r'outputs\result_dinov2\json')
 if not yolo_dir.exists():
-    yolo_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_unit_fusion\json')
+    yolo_dir = Path(r'outputs\result_unit_fusion\json')
 json_files = sorted(yolo_dir.glob('*.json'))
 
-OUT = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_planb\json'
+OUT = r'outputs\result_planb\json'
 os.makedirs(OUT, exist_ok=True)
 
 # Pass 1: global anomaly stats
@@ -49,7 +49,7 @@ for jf in tqdm(json_files, desc='Pass1'):
     with open(jf, 'r', encoding='utf-8') as f: data = json.load(f)
     anns = data.get('annotations', [])
     if not anns: continue
-    img_path = os.path.join(r'c:\Users\houjia\少样本检测\dataset\test\image', data['image_id'])
+    img_path = os.path.join(r'data\test\image', data['image_id'])
     if not os.path.exists(img_path): continue
     try:
         img = Image.open(img_path).convert('RGB')
@@ -88,7 +88,7 @@ for jf in tqdm(json_files, desc='Pass2'):
         with open(os.path.join(OUT, jf.stem+'.json'), 'wb') as f:
             f.write(json.dumps(data, ensure_ascii=False, indent=2).encode('utf-8'))
         continue
-    img_path = os.path.join(r'c:\Users\houjia\少样本检测\dataset\test\image', data['image_id'])
+    img_path = os.path.join(r'data\test\image', data['image_id'])
     if not os.path.exists(img_path):
         with open(os.path.join(OUT, jf.stem+'.json'), 'wb') as f:
             f.write(json.dumps(data, ensure_ascii=False, indent=2).encode('utf-8'))
@@ -137,7 +137,7 @@ print(f'FP deboosted: {deboosted}/{total_large} ({pct_deboost_large}% of large)'
 print(f'FP deboosted: {deboosted}/{total} ({pct_deboost_all}% of all)')
 
 folder = '少样本条件下电子产品外观缺陷检测_天毛战队_PlanB'
-base = r'c:\Users\houjia\少样本检测'
+base = r'outputs'
 for d in [f'{base}/{folder}', f'{base}/{folder}.zip']:
     if os.path.exists(d): (shutil.rmtree if os.path.isdir(d) else os.remove)(d)
 os.makedirs(f'{base}/{folder}')

@@ -127,7 +127,7 @@ if __name__ == '__main__':
 
     # ---- S1: Memory Bank from 104 normal images ----
     print('Building CIF memory bank from normal images...')
-    normal_dir = Path(r'c:\Users\houjia\少样本检测\dataset\train\正样本')
+    normal_dir = Path(r'data\train\正样本')
     normal_imgs = sorted(list(normal_dir.glob('*.jpg')) + list(normal_dir.glob('*.JPG')))
 
     bank = SimpleMemoryBank(dim=768, num_clusters=6)
@@ -163,8 +163,8 @@ if __name__ == '__main__':
     print('Computing 4-class prototypes (1 feature per bbox)...')
     MERGE = {0:0, 1:1, 2:2, 3:2, 4:3, 5:3}
     NAMES = ['collision', 'dirt', 'plain particle', 'scratch']
-    lbl_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\labels\train')
-    img_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\images\train')
+    lbl_dir = Path(r'data\processed_realonly\labels\train')
+    img_dir = Path(r'data\processed_realonly\images\train')
     class_feats = {0: [], 1: [], 2: [], 3: []}
 
     lbl_files = list(lbl_dir.glob('*.txt'))

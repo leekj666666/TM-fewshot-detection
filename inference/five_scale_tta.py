@@ -17,14 +17,14 @@ DINO_SIDE = DINO_SIZE // 14
 MERGE_6TO4 = {0:0, 1:1, 2:2, 3:2, 4:3, 5:3}
 NAMES_4 = ['collision', 'dirt', 'plain particle', 'scratch']
 CLASS_IOU = {'collision': 0.55, 'dirt': 0.50, 'plain particle': 0.45, 'scratch': 0.40}
-TEST_DIR = r'c:\Users\houjia\少样本检测\dataset\test\image'
+TEST_DIR = r'data\test\image'
 
 # ====== DINOv2 Multi-Layer ======
 class MultiLayerViT(torch.nn.Module):
     def __init__(self):
         super().__init__()
         self.backbone = timm.create_model('vit_base_patch14_dinov2.lvd142m',
-            pretrained=False, checkpoint_path=r'c:\Users\houjia\少样本检测\CIF-main\checkpoints\dinov2_vitb14_pretrain.pth', img_size=448)
+            pretrained=False, checkpoint_path='weights/dinov2_vitb14_pretrain.pth', img_size=448)
         old_pos = self.backbone.pos_embed.data
         cls_token = old_pos[:, :1, :]
         pos_tokens = old_pos[:, 1:, :].reshape(1, 32, 32, 768).permute(0, 3, 1, 2)
@@ -45,7 +45,6 @@ class MultiLayerViT(torch.nn.Module):
 
 # ====== Load DINOv2 ======
 print('Loading DINOv2 multi-layer @896px...')
-sys.path.insert(0, r'c:\Users\houjia\少样本检测\CIF-main')
 dino_ext = MultiLayerViT().cuda().eval()
 dino_trans = transforms.Compose([
     transforms.Resize((DINO_SIZE, DINO_SIZE)), transforms.ToTensor(),
@@ -53,8 +52,8 @@ dino_trans = transforms.Compose([
 ])
 
 # Compute DINOv2 prototypes
-lbl_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\labels\train')
-img_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\images\train')
+lbl_dir = Path(r'data\processed_realonly\labels\train')
+img_dir = Path(r'data\processed_realonly\images\train')
 class_feats = {0:[], 1:[], 2:[], 3:[]}
 print('Computing prototypes...')
 for lbl_path in tqdm(list(lbl_dir.glob('*.txt')), desc='Proto'):
@@ -82,7 +81,7 @@ for c in range(4):
     print(f'  {NAMES_4[c]}: {len(class_feats[c])} bboxes')
 
 # ====== Load YOLO models ======
-BASE = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\runs\detect\runs\detect\experiments'
+BASE = r'runs\detect\runs\detect\experiments'
 models = [
     (YOLO(f'{BASE}/finetune_8s_improved_s2/weights/best.pt'), 2.0),
     (YOLO(f'{BASE}/finetune_6cls_realbal/weights/last.pt'), 2.0),
@@ -92,7 +91,7 @@ models = [
 # ====== 5-Scale TTA ======
 print(f'Running 5-scale TTA on {len(SCALES)} scales...')
 test_files = sorted(Path(TEST_DIR).glob('*.jpg'))
-OUT = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_5scale\json'
+OUT = r'outputs\result_5scale\json'
 os.makedirs(OUT, exist_ok=True)
 
 t0 = time.time()
@@ -220,7 +219,7 @@ print(f'Enhanced: {enhanced_ct} boxes ({pct}%)')
 
 # Package
 folder = '少样本条件下电子产品外观缺陷检测_天毛战队_5Scale_P0P1'
-base = r'c:\Users\houjia\少样本检测'
+base = r'outputs'
 for d in [f'{base}/{folder}', f'{base}/{folder}.zip']:
     if os.path.exists(d): (shutil.rmtree if os.path.isdir(d) else os.remove)(d)
 os.makedirs(f'{base}/{folder}')

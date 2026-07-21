@@ -20,7 +20,7 @@ DINO_SIZE = 448
 DINO_SIDE = DINO_SIZE // 14  # 32
 MERGE_6TO4 = {0: 0, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3}
 NAMES_4 = ['collision', 'dirt', 'plain particle', 'scratch']
-TEST_DIR = r'c:\Users\houjia\少样本检测\少样本条件下电子产品外观缺陷检测 - 复赛\提供比赛者\复赛数据\测试集\image'
+TEST_DIR = r'data\test\image'
 
 # ===== DINOv2 Multi-Layer @448px =====
 class MultiLayerViT(torch.nn.Module):
@@ -29,7 +29,7 @@ class MultiLayerViT(torch.nn.Module):
         super().__init__()
         self.backbone = timm.create_model('vit_base_patch14_dinov2.lvd142m',
             pretrained=False,
-            checkpoint_path=r'c:\Users\houjia\少样本检测\CIF-main\checkpoints\dinov2_vitb14_pretrain.pth',
+            checkpoint_path='weights/dinov2_vitb14_pretrain.pth',
             img_size=DINO_SIZE)
         self.backbone.blocks = torch.nn.Sequential(*self.backbone.blocks[:12])
         self.out_layers = [5, 8, 11]  # layers 6, 9, 12 (0-indexed)
@@ -56,8 +56,8 @@ dino_trans = transforms.Compose([
 
 # ===== Compute 4-class prototypes from training data =====
 print('Computing DINOv2 prototypes (2304-dim)...')
-lbl_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\labels\train')
-img_dir = Path(r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_realonly\images\train')
+lbl_dir = Path(r'data\processed_realonly\labels\train')
+img_dir = Path(r'data\processed_realonly\images\train')
 
 class_feats = {0: [], 1: [], 2: [], 3: []}
 for lbl_path in tqdm(list(lbl_dir.glob('*.txt')), desc='Proto'):
@@ -98,7 +98,7 @@ for c in range(4):
     print(f'  {NAMES_4[c]}: {len(class_feats[c])} bboxes')
 
 # ===== Load YOLO models =====
-BASE = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\runs\detect\runs\detect\experiments'
+BASE = r'runs\detect\runs\detect\experiments'
 models = [
     (YOLO(f'{BASE}/finetune_8s_improved_s2/weights/best.pt'), 2.0),
     (YOLO(f'{BASE}/finetune_6cls_realbal/weights/last.pt'), 2.0),
@@ -109,7 +109,7 @@ models = [
 test_files = sorted(Path(TEST_DIR).glob('*.jpg'))
 print(f'\nRunning YOLO ensemble on {len(test_files)} test images...')
 
-OUT = r'c:\Users\houjia\少样本检测\FewShotDefectDetection-main\first_data\result_dinov2_enhanced\json'
+OUT = r'outputs\result_dinov2_enhanced\json'
 os.makedirs(OUT, exist_ok=True)
 
 t0 = time.time()
@@ -262,7 +262,7 @@ print(f'Enhanced: {enhanced_ct} boxes')
 
 # ===== Package =====
 folder = '少样本条件下电子产品外观缺陷检测_天毛战队_DINOv2_Enhanced_复赛'
-base = r'c:\Users\houjia\少样本检测'
+base = r'outputs'
 for d in [f'{base}/{folder}', f'{base}/{folder}.zip']:
     if os.path.exists(d):
         if os.path.isdir(d):
