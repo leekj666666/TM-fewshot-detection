@@ -39,10 +39,9 @@ this `weights/` directory. Or via command line (replace the URL with the asset
 URL shown on the release page):
 
 ```bash
-# Example (use the actual asset URL from the Releases page)
-wget "<asset-url>/finetune_8s_improved_s2.pt" -O weights/finetune_8s_improved_s2.pt
-wget "<asset-url>/finetune_6cls_realbal.pt"   -O weights/finetune_6cls_realbal.pt
-wget "<asset-url>/finetune_8m_unit_s2.pt"     -O weights/finetune_8m_unit_s2.pt
+wget https://github.com/leekj666666/TM-fewshot-detection/releases/download/v1.0/finetune_8s_improved_s2.pt -O weights/finetune_8s_improved_s2.pt
+wget https://github.com/leekj666666/TM-fewshot-detection/releases/download/v1.0/finetune_6cls_realbal.pt   -O weights/finetune_6cls_realbal.pt
+wget https://github.com/leekj666666/TM-fewshot-detection/releases/download/v1.0/finetune_8m_unit_s2.pt     -O weights/finetune_8m_unit_s2.pt
 ```
 
 After downloading all four files, the `weights/` directory should contain:
