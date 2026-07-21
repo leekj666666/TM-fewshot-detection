@@ -1,0 +1,11 @@
+names:
+  0: collision
+  1: dirt
+  2: plain_particle_dent
+  3: plain_particle_particle
+  4: scratch_damage
+  5: scratch_mark
+nc: 6
+path: C:\Users\houjia\少样本检测\FewShotDefectDetection-main\data\processed_autorot
+train: images/train
+val: images/val

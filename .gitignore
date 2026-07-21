@@ -1,0 +1,40 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Large model weights ---
+# DINOv2 is downloaded from HuggingFace; YOLO weights are distributed via
+# GitHub Release. See weights/README.md for download instructions.
+weights/*.pth
+weights/*.pt
+
+# --- Datasets ---
+# Place data locally per data/README.md. Datasets are not version-controlled.
+data/train/
+data/test/
+data/processed_aug/
+data/processed_realonly/
+data/processed/
+
+# --- Outputs / caches ---
+runs/
+outputs/
+output/
+results/
+predictions/
+.ruff_cache/
+.pytest_cache/
